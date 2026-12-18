@@ -1,5 +1,9 @@
 # Lean verification of Optimal Generalized Sorting
 
+This repository contains the full AI-generated lean verification of [Optimal Generalized Sorting in Polynomial Time](https://arxiv.org/abs/2612.27929) by Soheil Behnezhad and Shane Ferrante.
+
+## Verification
+
 Lean verifies Theorem 1 of *Optimal Generalized Sorting in Polynomial Time* by Soheil Behnezhad and Shane Ferrante. For every public graph admitting the promised hidden order, the same machine returns that order and runs in polynomial bit time on every random tape. For each fixed input with $n\ge2$, its expected number of legal comparisons under independent fair bits is at most $C n\log n$, with a universal constant $C$. The count includes repeated comparisons. [Lean statement and proof](OptimalSorting/TheoremOne.lean)
 
 The theorem is `OptimalSorting.SorterMachine.theorem_one`. The machine starts with the vertex count and the public list of edge endpoints. It learns directions through the comparison oracle, runs prediction and repair, and queries all edges if the algorithm calls for fallback. The companion theorem `word_refinement` identifies the machine’s comparison count and consumed bits with those of the analyzed sorting algorithm on each tape. A single polynomial bounds the bits read, so averaging over any sufficiently long finite fair tape gives the expected-query bound. [Whole-machine execution](OptimalSorting/SorterExecution.lean) · [Tape average](OptimalSorting/FairTapes.lean)
